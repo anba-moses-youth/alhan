@@ -2,12 +2,12 @@ const $=s=>document.querySelector(s),V=$('#view');
 let DB={categories:[],hymns:[]},tab='home',cat=null,cur=null,lang=localStorage.lang||'ar',fs=+localStorage.fs||22;
 const L=k=>{try{return JSON.parse(localStorage[k]||'[]')}catch(e){return[]}};
 const fav=()=>L('fav'),mine=()=>L('mine');
-const SEASONS=[{id:'all',n:'الكل'},{id:'kiahk',n:'الكيهكي'},{id:'lent',n:'الصوم الكبير'},{id:'holyweek',n:'أسبوع الآلام'},{id:'resurrection',n:'القيامة والخماسين'},{id:'virginfast',n:'صوم العذراء'}];
+const SEASONS=[{id:'all',n:'الكل'},{id:'kiahk',n:'الكيهكي'},{id:'lent',n:'الصوم الكبير'},{id:'holyweek',n:'أسبوع الآلام'},{id:'resurrection',n:'القيامة والخماسين'},{id:'virginfast',n:'صوم العذراء'},{id:'newyear',n:'رأس السنة'}];
 let season=localStorage.season||'all';
 function easter(y){const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31),dd=(d+e+114)%31+1;return new Date(Date.UTC(y,m-1,dd+13))}
 function curSeason(){const t=new Date(),u=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),E=easter(t.getFullYear()).getTime(),D=864e5,k=Math.round((u-E)/D);
  if(k>=-7&&k<=-1)return'holyweek';if(k>=-48&&k<-7)return'lent';if(k>=0&&k<=49)return'resurrection';
- const md=(t.getMonth()+1)*100+t.getDate();if(md>=1210||md<=108)return'kiahk';if(md>=807&&md<=822)return'virginfast';return'all'}
+ const md=(t.getMonth()+1)*100+t.getDate();if(md>=1210||md<=108)return'kiahk';if(md>=807&&md<=822)return'virginfast';if(md>=910&&md<=917)return'newyear';return'all'}
 const inSeason=h=>season=='all'||h.season==season||h.cat==season||(Array.isArray(h.seasons)&&h.seasons.includes(season));
 const lbl={ar:'عربي',cop:'قبطي',cta:'قبطي بحروف عربي'};
 const all=()=>DB.hymns.concat(mine());
